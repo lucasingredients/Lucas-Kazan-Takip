@@ -140,7 +140,7 @@ var SUPABASE_URL='https://kxszeszlmlytswgamwnq.supabase.co';
 var SUPABASE_PUBLISHABLE_KEY='sb_publishable_P3lkcnk43bNXQ1tswVzGwA_dN7oelkA';
 var supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 var currentSession=null,remoteVersion=0,realtimeChannel=null,isApplyingRemote=false;
-function operatorName(){var u=currentSession&&currentSession.user;if(!u)return '';return (u.user_metadata&&(u.user_metadata.username||u.user_metadata.full_name||u.user_metadata.name))||'Operatör'}
+function operatorName(){var u=currentSession&&currentSession.user;if(!u)return '';var meta=u.user_metadata||{};var name=meta.username||meta.full_name||meta.name;if(name)return String(name);var email=(u.email||'').toLowerCase();if(email.endsWith('@kazan.local'))return email.slice(0,-'@kazan.local'.length);return 'Operatör'}
 function canEdit(){return !!currentSession}
 function requireOperator(){if(canEdit())return true;showAuth('İşlem yapmak için operatör kullanıcı adı ve şifresiyle giriş yapın.');return false}
 function setActorFields(){if($('d-op'))$('d-op').value=operatorName();if($('c-op'))$('c-op').value=operatorName()}
